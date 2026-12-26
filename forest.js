@@ -69,9 +69,9 @@ async function launch(share) {
     loading(0);
     try {
         await createUnityInstance(canvas,{
-            dataUrl:'Build/Forest.data?v=3d4e85ff5de6',
-            frameworkUrl:'Build/Forest.framework.js?v=3d4e85ff5de6',
-            codeUrl:'Build/Forest.wasm?v=3d4e85ff5de6',
+            dataUrl:'Build/Forest.data?v=83fdcb4eae57',
+            frameworkUrl:'Build/Forest.framework.js?v=83fdcb4eae57',
+            codeUrl:'Build/Forest.wasm?v=83fdcb4eae57',
             streamingAssetsUrl:'StreamingAssets',
             companyName:'Rowan',
             productName:'Tihaya Ohota',
