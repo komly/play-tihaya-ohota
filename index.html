@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#132e27">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Quiet Harvest · Тихая охота</title>
+<link rel="stylesheet" href="forest.css">
+<link rel="icon" href="cap.svg">
+</head>
+<body class="fixed inset-0 overflow-hidden overscroll-none bg-[#102722] text-[#fff6dc] select-none touch-none">
+<canvas id="forest" tabindex="0" class="block w-full h-full outline-none touch-none" aria-label="Quiet Harvest"></canvas>
+<main id="cover" class="absolute inset-0 flex items-center bg-cover bg-center bg-[url('./meadow.jpg')]">
+ <div class="absolute inset-0 bg-gradient-to-r from-[#061913]/95 via-[#092015]/50 to-transparent"></div>
+ <div class="relative ml-[8vw] w-[80vw] max-w-[36rem] drop-shadow-md">
+  <div class="flex items-center gap-3 text-sm tracking-widest text-[#f9df99] uppercase"><img alt="" src="cap.svg" width="42" height="42"><span data-ru="15 биомов · Один лес">15 biomes · One forest</span></div>
+  <h1 class="font-black text-[clamp(2.6rem,6.2vw,6.3rem)] leading-none tracking-[-0.045em] mt-3" data-ru="Тихая охота">Quiet Harvest</h1>
+  <p class="mt-[2vh] text-[clamp(1rem,1.6vw,1.4rem)] leading-snug" data-ru="Собери миллион грибов и раскрой тайну леса.">Gather a million mushrooms and uncover the forest’s secret.</p>
+  <section id="menu" class="mt-[5vh]">
+    <button id="start" class="rounded-full bg-[#ffd377] px-14 py-3 text-xl font-bold text-[#182d23] shadow-lg hover:bg-[#ffe1a4] active:scale-95" data-ru="Играть">Play</button>
+  </section>
+  <section id="loading" class="mt-[5vh] max-w-[24rem]" hidden>
+    <div class="h-2 bg-black/30 rounded-full overflow-hidden"><div class="bg-[#ffce74] h-full w-0 transition-[width]" id="bar"></div></div>
+    <p class="mt-3" id="status" role="status"></p>
+  </section>
+ </div>
+ <button id="lang" class="absolute top-4 right-5 rounded-full border border-white/40 bg-[#0b211e]/80 px-5 py-2" data-ru="English">Русский</button>
+</main>
+<div id="rotate" class="hidden fixed inset-0 bg-[#142d25] text-center p-8 flex-col justify-center items-center gap-5 portrait:flex">
+ <img src="cap.svg" width="80" height="80" alt="">
+ <p class="text-xl max-w-xs" data-ru="Поверни телефон горизонтально, чтобы играть">Rotate your device to play in landscape</p>
+</div>
+<script src="./Build/Forest.loader.js"></script>
+<script src="forest.js"></script>
+</body>
+</html>
