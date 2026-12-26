@@ -100,7 +100,7 @@ window.forestEvent=async(name,properties)=>{
             ...properties,distinct_id:playerId,session_id:sessionId,game:'tihaya-ohota',qa,
             ...(!qa && {$session_id:sessionId,$current_url:location.origin+location.pathname,
                 $pathname:location.pathname,$host:location.hostname}),
-            device:phone?'phone':'desktop',version:'1.4.3',
+            device:phone?'phone':'desktop',version:'1.4.4',
             $process_person_profile:false,$geoip_disable:true,$ip:null
         }
     };
@@ -137,13 +137,13 @@ byId('start').onclick=async()=>{
     loading(0);
     try {
         await createUnityInstance(canvas,{
-            dataUrl:'Build/Forest.data?v=ea7f02a1296e',
-            frameworkUrl:'Build/Forest.framework.js?v=ea7f02a1296e',
-            codeUrl:'Build/Forest.wasm?v=ea7f02a1296e',
+            dataUrl:'Build/Forest.data?v=7e1df8bc3534',
+            frameworkUrl:'Build/Forest.framework.js?v=7e1df8bc3534',
+            codeUrl:'Build/Forest.wasm?v=7e1df8bc3534',
             streamingAssetsUrl:'StreamingAssets',
             companyName:'Rowan',
             productName:'Tihaya Ohota',
-            productVersion:'1.4.3',
+            productVersion:'1.4.4',
             autoSyncPersistentDataPath:true,
             devicePixelRatio:window.forestRatio(window.forestScale()),
             showBanner:(message,type)=>{
