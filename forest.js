@@ -7,6 +7,7 @@ const labels=Array.from(document.querySelectorAll('[data-ru]'),el=>[el,el.textCo
 let russian=false;
 byId('lang').onclick=()=>{
     russian=!russian;
+    document.documentElement.dataset.selected='true';
     document.documentElement.lang=russian?'ru':'en';
     for(const [el,en] of labels) el.textContent=russian?el.dataset.ru:en;
 };
@@ -29,9 +30,9 @@ byId('start').onclick=async()=>{
     loading(0);
     try {
         await createUnityInstance(canvas,{
-            dataUrl:'Build/Forest.data',
-            frameworkUrl:'Build/Forest.framework.js',
-            codeUrl:'Build/Forest.wasm',
+            dataUrl:'Build/Forest.data?v=71444373cabf',
+            frameworkUrl:'Build/Forest.framework.js?v=71444373cabf',
+            codeUrl:'Build/Forest.wasm?v=71444373cabf',
             streamingAssetsUrl:'StreamingAssets',
             companyName:'Rowan',
             productName:'Tihaya Ohota',
