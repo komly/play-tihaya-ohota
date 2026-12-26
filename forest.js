@@ -2,10 +2,59 @@
 const byId=id=>document.getElementById(id);
 const canvas=byId('forest');
 const phone=matchMedia('(pointer: coarse)').matches;
+const longEdge=()=>Math.max(canvas.clientWidth,canvas.clientHeight);
+window.forestScale=()=>{
+    const size=longEdge()*window.devicePixelRatio;
+    if(phone && size>1600) return 50;
+    return size>(phone?1280:2048)?80:100;
+};
+window.forestRatio=percent=>Math.min(window.devicePixelRatio,2560/longEdge())*percent/100;
+const mouse=window.forestMouse={x:0,y:0,playing:false,released:false};
+const mouseHint=byId('mouse-hint');
+window.forestLookMode=(playing,ru)=>{
+    mouse.playing=playing;
+    mouse.released=false;
+    mouse.x=mouse.y=0;
+    mouseHint.lang=ru?'ru':'en';
+    mouseHint.textContent=ru?'Кликни по игре для обзора':'Click the game to look around';
+    mouseHint.hidden=!playing || document.pointerLockElement===canvas;
+    if(!playing && document.pointerLockElement===canvas) document.exitPointerLock();
+};
+document.addEventListener('pointerdown',async event=>{
+    if(!mouse.playing || event.target!==canvas || event.pointerType!=='mouse' || event.button!==0) return;
+    if(document.hidden || !document.hasFocus() || document.pointerLockElement || !event.isTrusted) return;
+    canvas.focus();
+    try {
+        await canvas.requestPointerLock();
+    } catch(error) {
+        if(error.name!=='WrongDocumentError' && error.name!=='NotAllowedError') throw error;
+        const ru=mouseHint.lang==='ru';
+        mouseHint.hidden=false;
+        mouseHint.textContent=error.name==='WrongDocumentError'
+            ? (ru?'Окно игры не в фокусе. Перейди в него и кликни по игре.':'Focus the game window, then click the game to capture the mouse.')
+            : (ru?'Браузер запретил захват мыши. Разреши его для этой страницы.':'Mouse capture blocked. Allow pointer lock for this page.');
+    }
+});
+document.addEventListener('pointerlockchange',()=>{
+    mouse.x=mouse.y=0;
+    mouse.released=mouse.playing && document.pointerLockElement!==canvas;
+    mouseHint.hidden=true;
+    if(!mouse.playing && document.pointerLockElement===canvas) document.exitPointerLock();
+});
+document.addEventListener('mousemove',event=>{
+    if(!mouse.playing || document.pointerLockElement!==canvas) return;
+    mouse.x+=event.movementX;
+    mouse.y-=event.movementY;
+});
 const statusLine=byId('status');
 const qa=location.hostname!=='komly.github.io'||new URLSearchParams(location.search).has('qa');
 let playerId,sessionId;
 let latest={};
+function newSessionId() {
+    // PostHog sessions require UUIDv7, including the start time in the first 48 bits.
+    const time=Date.now().toString(16).padStart(12,'0');
+    return time.slice(0,8)+'-'+time.slice(8)+'-7'+crypto.randomUUID().slice(15);
+}
 function startSession() {
     const key='quiet-harvest.player';
     playerId=localStorage.getItem(key);
@@ -13,10 +62,15 @@ function startSession() {
         playerId=crypto.randomUUID();
         localStorage.setItem(key,playerId);
     }
-    sessionId=crypto.randomUUID();
-    window.forestEvent('game_launch',{page:'loading',lang:russian?'ru':'en'});
+    sessionId=newSessionId();
+    const start={page:'loading',lang:russian?'ru':'en'};
+    if(!qa) window.forestEvent('$pageview',start);
+    window.forestEvent('game_launch',start);
     document.addEventListener('visibilitychange',()=>window.forestEvent(document.hidden?'game_hidden':'game_visible',latest));
-    window.addEventListener('pagehide',()=>window.forestEvent('game_exit',latest));
+    window.addEventListener('pagehide',()=>{
+        if(!qa) window.forestEvent('$pageleave',latest);
+        window.forestEvent('game_exit',latest);
+    });
 }
 window.forestEvent=async(name,properties)=>{
     latest=properties;
@@ -27,7 +81,9 @@ window.forestEvent=async(name,properties)=>{
         distinct_id:playerId,
         properties:{
             ...properties,distinct_id:playerId,session_id:sessionId,game:'tihaya-ohota',qa,
-            device:phone?'phone':'desktop',version:'1.4.0',
+            ...(!qa && {$session_id:sessionId,$current_url:location.origin+location.pathname,
+                $pathname:location.pathname,$host:location.hostname}),
+            device:phone?'phone':'desktop',version:'1.4.1',
             $process_person_profile:false,$geoip_disable:true,$ip:null
         }
     };
@@ -64,15 +120,15 @@ byId('start').onclick=async()=>{
     loading(0);
     try {
         await createUnityInstance(canvas,{
-            dataUrl:'Build/Forest.data?v=2f5eabe5f76e',
-            frameworkUrl:'Build/Forest.framework.js?v=2f5eabe5f76e',
-            codeUrl:'Build/Forest.wasm?v=2f5eabe5f76e',
+            dataUrl:'Build/Forest.data?v=7a408807ba7c',
+            frameworkUrl:'Build/Forest.framework.js?v=7a408807ba7c',
+            codeUrl:'Build/Forest.wasm?v=7a408807ba7c',
             streamingAssetsUrl:'StreamingAssets',
             companyName:'Rowan',
             productName:'Tihaya Ohota',
-            productVersion:'1.4.0',
+            productVersion:'1.4.1',
             autoSyncPersistentDataPath:true,
-            devicePixelRatio:Math.min(window.devicePixelRatio,(phone?1220:1770)/Math.max(innerWidth,innerHeight),phone?1.6:1.25),
+            devicePixelRatio:window.forestRatio(window.forestScale()),
             showBanner:(message,type)=>{
                 if(type==='error') { fail(message); window.forestEvent('game_load_failed',{stage:'engine'}); console.error(message); return; }
                 console.warn(message);
