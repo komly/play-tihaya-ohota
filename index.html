@@ -6,11 +6,14 @@
 <meta name="theme-color" content="#132e27">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Quiet Harvest · Тихая охота</title>
-<link rel="stylesheet" href="forest.css?v=7a408807ba7c">
+<link rel="stylesheet" href="forest.css?v=b093b19281de">
 <link rel="icon" href="cap.svg">
 </head>
 <body class="fixed inset-0 overflow-hidden overscroll-none bg-[#102722] text-[#fff6dc] select-none touch-none">
 <canvas id="forest" tabindex="0" class="block w-full h-full outline-none touch-none" aria-label="Quiet Harvest"></canvas>
+<div id="menu-pointer" hidden aria-hidden="true" class="fixed pointer-events-none -ml-1 -mt-1 drop-shadow-md">
+ <svg width="24" height="28" viewBox="0 0 24 28"><path d="M4 4L21 16L13 17L9 24Z" fill="#fff6db" stroke="#142d25" stroke-width="2" stroke-linejoin="round"/></svg>
+</div>
 <div id="mouse-hint" role="status" hidden class="pointer-events-none fixed bottom-[10%] left-1/2 -translate-x-1/2 rounded-full bg-[#162c29]/95 px-5 py-2 text-center text-sm text-[#ffd377]"></div>
 <main id="cover" class="absolute inset-0 flex items-center bg-cover bg-center bg-[url('./meadow.jpg')]">
  <div class="absolute inset-0 bg-gradient-to-r from-[#061913]/95 via-[#092015]/50 to-transparent"></div>
@@ -33,7 +36,7 @@
  <img src="cap.svg" width="80" height="80" alt="">
  <p class="text-xl max-w-xs" data-ru="Поверни телефон горизонтально, чтобы играть">Rotate your device to play in landscape</p>
 </div>
-<script src="./Build/Forest.loader.js?v=7a408807ba7c"></script>
-<script src="forest.js?v=7a408807ba7c"></script>
+<script src="./Build/Forest.loader.js?v=b093b19281de"></script>
+<script src="forest.js?v=b093b19281de"></script>
 </body>
 </html>

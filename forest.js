@@ -9,16 +9,25 @@ window.forestScale=()=>{
     return size>(phone?1280:2048)?80:100;
 };
 window.forestRatio=percent=>Math.min(window.devicePixelRatio,2560/longEdge())*percent/100;
-const mouse=window.forestMouse={x:0,y:0,playing:false,released:false};
+const mouse=window.forestMouse={x:0,y:0,u:.5,v:.5,playing:false,menu:false,released:false};
 const mouseHint=byId('mouse-hint');
-window.forestLookMode=(playing,ru)=>{
+const pointer=byId('menu-pointer');
+function showPointer() {
+    pointer.hidden=!mouse.menu || document.pointerLockElement!==canvas;
+    pointer.style.left=mouse.u*100+'%';
+    pointer.style.top=mouse.v*100+'%';
+}
+window.forestLookMode=(playing,ru,menu)=>{
+    if(menu && !mouse.menu) mouse.u=mouse.v=.5;
+    mouse.menu=menu;
     mouse.playing=playing;
     mouse.released=false;
     mouse.x=mouse.y=0;
+    showPointer();
     mouseHint.lang=ru?'ru':'en';
     mouseHint.textContent=ru?'Кликни по игре для обзора':'Click the game to look around';
     mouseHint.hidden=!playing || document.pointerLockElement===canvas;
-    if(!playing && document.pointerLockElement===canvas) document.exitPointerLock();
+    if(!playing && !menu && document.pointerLockElement===canvas) document.exitPointerLock();
 };
 document.addEventListener('pointerdown',async event=>{
     if(!mouse.playing || event.target!==canvas || event.pointerType!=='mouse' || event.button!==0) return;
@@ -39,10 +48,18 @@ document.addEventListener('pointerlockchange',()=>{
     mouse.x=mouse.y=0;
     mouse.released=mouse.playing && document.pointerLockElement!==canvas;
     mouseHint.hidden=true;
-    if(!mouse.playing && document.pointerLockElement===canvas) document.exitPointerLock();
+    showPointer();
+    if(!mouse.playing && !mouse.menu && document.pointerLockElement===canvas) document.exitPointerLock();
 });
 document.addEventListener('mousemove',event=>{
-    if(!mouse.playing || document.pointerLockElement!==canvas) return;
+    if(document.pointerLockElement!==canvas) return;
+    if(mouse.menu) {
+        mouse.u=Math.max(0,Math.min(1,mouse.u+event.movementX/canvas.clientWidth));
+        mouse.v=Math.max(0,Math.min(1,mouse.v+event.movementY/canvas.clientHeight));
+        showPointer();
+        return;
+    }
+    if(!mouse.playing) return;
     mouse.x+=event.movementX;
     mouse.y-=event.movementY;
 });
@@ -83,7 +100,7 @@ window.forestEvent=async(name,properties)=>{
             ...properties,distinct_id:playerId,session_id:sessionId,game:'tihaya-ohota',qa,
             ...(!qa && {$session_id:sessionId,$current_url:location.origin+location.pathname,
                 $pathname:location.pathname,$host:location.hostname}),
-            device:phone?'phone':'desktop',version:'1.4.1',
+            device:phone?'phone':'desktop',version:'1.4.2',
             $process_person_profile:false,$geoip_disable:true,$ip:null
         }
     };
@@ -120,13 +137,13 @@ byId('start').onclick=async()=>{
     loading(0);
     try {
         await createUnityInstance(canvas,{
-            dataUrl:'Build/Forest.data?v=7a408807ba7c',
-            frameworkUrl:'Build/Forest.framework.js?v=7a408807ba7c',
-            codeUrl:'Build/Forest.wasm?v=7a408807ba7c',
+            dataUrl:'Build/Forest.data?v=b093b19281de',
+            frameworkUrl:'Build/Forest.framework.js?v=b093b19281de',
+            codeUrl:'Build/Forest.wasm?v=b093b19281de',
             streamingAssetsUrl:'StreamingAssets',
             companyName:'Rowan',
             productName:'Tihaya Ohota',
-            productVersion:'1.4.1',
+            productVersion:'1.4.2',
             autoSyncPersistentDataPath:true,
             devicePixelRatio:window.forestRatio(window.forestScale()),
             showBanner:(message,type)=>{
