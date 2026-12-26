@@ -4,7 +4,6 @@ const canvas=byId('forest');
 const phone=matchMedia('(pointer: coarse)').matches;
 const statusLine=byId('status');
 const qa=location.hostname!=='komly.github.io'||new URLSearchParams(location.search).has('qa');
-let analytics=false;
 let playerId,sessionId;
 let latest={};
 function startSession() {
@@ -20,7 +19,6 @@ function startSession() {
     window.addEventListener('pagehide',()=>window.forestEvent('game_exit',latest));
 }
 window.forestEvent=async(name,properties)=>{
-    if(!analytics) return;
     latest=properties;
     const body={
         api_key:'phc_Feasz6Riqh1A1LJaHC4La9ctgWH8ZMICR2YWYEmc2p7',
@@ -57,11 +55,8 @@ function fail(message) {
     byId('cover').classList.remove('hidden');
     statusLine.textContent=String(message);
 }
-byId('start').onclick=()=>launch(true);
-byId('private').onclick=()=>launch(false);
-async function launch(share) {
-    analytics=share;
-    if(share) startSession();
+byId('start').onclick=async()=>{
+    startSession();
     byId('menu').hidden=true;
     byId('lang').hidden=true;
     byId('loading').hidden=false;
@@ -69,9 +64,9 @@ async function launch(share) {
     loading(0);
     try {
         await createUnityInstance(canvas,{
-            dataUrl:'Build/Forest.data?v=83fdcb4eae57',
-            frameworkUrl:'Build/Forest.framework.js?v=83fdcb4eae57',
-            codeUrl:'Build/Forest.wasm?v=83fdcb4eae57',
+            dataUrl:'Build/Forest.data?v=2f5eabe5f76e',
+            frameworkUrl:'Build/Forest.framework.js?v=2f5eabe5f76e',
+            codeUrl:'Build/Forest.wasm?v=2f5eabe5f76e',
             streamingAssetsUrl:'StreamingAssets',
             companyName:'Rowan',
             productName:'Tihaya Ohota',

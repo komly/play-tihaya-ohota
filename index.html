@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#132e27">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Quiet Harvest · Тихая охота</title>
-<link rel="stylesheet" href="forest.css?v=83fdcb4eae57">
+<link rel="stylesheet" href="forest.css?v=2f5eabe5f76e">
 <link rel="icon" href="cap.svg">
 </head>
 <body class="fixed inset-0 overflow-hidden overscroll-none bg-[#102722] text-[#fff6dc] select-none touch-none">
@@ -19,8 +19,6 @@
   <p class="mt-[2vh] text-[clamp(1rem,1.6vw,1.4rem)] leading-snug" data-ru="Собери миллион грибов и раскрой тайну леса.">Gather a million mushrooms and uncover the forest’s secret.</p>
   <section id="menu" class="mt-[5vh]">
     <button id="start" class="rounded-full bg-[#ffd377] px-14 py-3 text-xl font-bold text-[#182d23] shadow-lg hover:bg-[#ffe1a4] active:scale-95" data-ru="Играть">Play</button>
-    <button id="private" class="ml-3 rounded-full border border-[#f9df99]/60 bg-[#132b20]/75 px-5 py-3 text-base" data-ru="Без статистики">Play privately</button>
-    <p class="mt-3 text-[clamp(.78rem,1.2vw,.95rem)] leading-tight max-w-[31rem] text-[#fff8dc]" data-ru="«Играть» отправляет прогресс и время игры в PostHog под случайным ID. Можно играть без статистики.">Play shares progress and playtime with PostHog under a random ID. Choose Play privately to opt out.</p>
   </section>
   <section id="loading" class="mt-[5vh] max-w-[24rem]" hidden>
     <div class="h-2 bg-black/30 rounded-full overflow-hidden"><div class="bg-[#ffce74] h-full w-0 transition-[width]" id="bar"></div></div>
@@ -28,12 +26,13 @@
   </section>
  </div>
  <button id="lang" class="absolute top-4 right-5 rounded-full border border-white/40 bg-[#0b211e]/80 px-5 py-2" data-ru="English">Русский</button>
+ <small class="absolute left-[8vw] bottom-2 text-xs text-white/80 drop-shadow-md" data-ru="Время игры и прогресс · PostHog">Playtime and progress · PostHog</small>
 </main>
 <div id="rotate" class="hidden fixed inset-0 bg-[#142d25] text-center p-8 flex-col justify-center items-center gap-5 portrait:flex">
  <img src="cap.svg" width="80" height="80" alt="">
  <p class="text-xl max-w-xs" data-ru="Поверни телефон горизонтально, чтобы играть">Rotate your device to play in landscape</p>
 </div>
-<script src="./Build/Forest.loader.js?v=83fdcb4eae57"></script>
-<script src="forest.js?v=83fdcb4eae57"></script>
+<script src="./Build/Forest.loader.js?v=2f5eabe5f76e"></script>
+<script src="forest.js?v=2f5eabe5f76e"></script>
 </body>
 </html>
